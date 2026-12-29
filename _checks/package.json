@@ -1,0 +1,11 @@
+{
+  "name": "pages-checks",
+  "private": true,
+  "scripts": {
+    "lint": "html-validate ../index.html && node --check ../price.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "html-validate": "11.30.0"
+  }
+}
