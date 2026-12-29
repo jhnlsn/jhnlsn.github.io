@@ -1,45 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta property="og:title" content="Bitcoin USD Price" />
-        <meta property="og:description" content="Who knew it was that easy to troll slack" />
-        <meta property="og:image" content="https://jhnlsn.github.io/internet_troll.png" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.coinbase.com; base-uri 'none'; form-action 'none'">
+        <meta name="referrer" content="no-referrer">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bitcoin USD Price</title>
+        <meta property="og:title" content="Bitcoin USD Price">
+        <meta property="og:description" content="Who knew it was that easy to troll slack">
+        <meta property="og:image" content="https://jhnlsn.github.io/internet_troll.png">
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
         <link rel="manifest" href="/manifest.json">
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
         <meta name="theme-color" content="#ffffff">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-beta.3/css/bootstrap.min.css" />
-        <link href="https://use.fontawesome.com/releases/v5.0.4/css/all.css" rel="stylesheet">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-
-        <script>
-            $(document).ready(function(){
-                getCoin();
-
-                setInterval(getCoin, 60000);
-
-                function getCoin() {
-                    $.getJSON('https://api.coindesk.com/v1/bpi/currentprice.json').then(function(data){
-                        console.log(data);
-                        $('#bt-price').text(data.bpi.USD.rate);
-                        $('#btc-updated').text(data.time.updated);
-                    });
-                }
-            })
-        </script>
+        <link rel="stylesheet" href="/style.css">
+        <script src="/price.js" defer></script>
     </head>
     <body>
-        <main class="container">
-            <div style="text-align: center; font-size: 3em;">
-                <i class="fab fa-bitcoin"></i> <span id="bt-price"></span>
-            </div>
+        <main>
+            <h1 aria-live="polite"><span aria-hidden="true">₿</span> <span id="bt-price">Loading…</span></h1>
         </main>
-        <div class="fixed-bottom bg-dark">
-            <span style="font-size: .8em; padding-top: .5rem; padding-bottom: .5rem;" class="mr-2 float-right text-light align-middle" id="btc-updated"></span>
-        </div>
+        <footer id="btc-updated">Coinbase · BTC/USD</footer>
     </body>
 </html>
